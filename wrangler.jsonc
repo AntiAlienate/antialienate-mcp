@@ -2,5 +2,14 @@
   "name": "antialienate-mcp",
   "main": "worker.js",
   "compatibility_date": "2026-08-01",
-  "routes": [{ "pattern": "mcp.antialienate.com", "custom_domain": true }]
+  "routes": [{ "pattern": "mcp.antialienate.com", "custom_domain": true }],
+  "vars": {
+    // Canonical antialienated/knowledge raw source avoids Cloudflare same-zone HTTP 522
+    // and 301->404 failures on knowledge.antialienate.com. Once knowledge.antialienate.com
+    // DNS/Pages routing serves manifest.json directly with HTTP 200 JSON, switch
+    // KNOWLEDGE_BASE_URL to "https://knowledge.antialienate.com" while retaining
+    // KNOWLEDGE_FALLBACK_URL for automatic failover on 5xx/404/redirect/HTML errors.
+    "KNOWLEDGE_BASE_URL": "https://raw.githubusercontent.com/antialienated/knowledge/main",
+    "KNOWLEDGE_FALLBACK_URL": "https://raw.githubusercontent.com/antialienated/knowledge/main"
+  }
 }
